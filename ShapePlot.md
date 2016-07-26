@@ -102,7 +102,7 @@ FROM
        AND shape_list.tserial = grid.tserial
 ORDER BY tserial, alpha, beta;
 ```
-Notice that no post processing is required to convert the bispectrum to the shape function (k1 k2 k3)^2 B(k1, k2, k3)--which is what we usually plot--because **CppTransport** stores the shape function in the database. (This is done in order that the stored value is dimensionless, and therefore independent of our conventions for normalizing the scale factor.)
+Notice that no post processing is required to convert the bispectrum to the shape function (k1 k2 k3)^2 B(k1, k2, k3)—which is what we usually plot—because **CppTransport** stores the shape function in the database. (This is done in order that the stored value is dimensionless, and therefore independent of our conventions for normalizing the scale factor.)
 
 The result can be saved as a CSV file and used as input to any 3D plotting tool, such as [Matplotlib](http://matplotlib.org), [MayaVI](http://mayavi.sourceforge.net) or [VisIt](https://wci.llnl.gov/simulation/computer-codes/visit/).
 
