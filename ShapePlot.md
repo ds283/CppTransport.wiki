@@ -3,7 +3,7 @@
 ## Producing a rectangular grid
 Sometimes it is desirable to produce plots of the bispectrum shape. In general the bispectrum is a function of the three parameters k_1, k_2, k_3 or k_t, alpha, beta. But if it is nearly scale-invariant then the dependence on k_t drops out, leaving only a dependence on the shape as a function of alpha and beta. (Of course, the same can be done even if the bispectrum is scale-dependent, but then the shape can vary as a function of k_t.)
 
-A typical task is to produce such a shape plot. This is easy to do in *CppTransport*, but typically requires an explicit `TrianglePolicy` because the default policy restricts to triangles for which k1 > k2 > k3. This is efficient (any other ordering of the momenta can be obtained just by permutation) but isn't always desirable for plotting because the permutations don't produce a rectangular grid. To handle this it's easiest to specify a policy that allows any ordering of the ks.
+A typical task is to produce such a shape plot. This is easy to do in **CppTransport**, but typically requires an explicit `TrianglePolicy` because the default policy restricts to triangles for which k1 > k2 > k3. This is efficient (any other ordering of the momenta can be obtained just by permutation) but isn't always desirable for plotting because the permutations don't produce a rectangular grid. To handle this it's easiest to specify a policy that allows any ordering of the ks.
 
 If we are specifying an explicit `TrianglePolicy` then we also need an explicit `StoragePolicy`, but ordinarily this will not differ from the default one which accepts any physical triangle. A suitable storage policy is therefore
 ```C++
@@ -51,7 +51,7 @@ To use these policies we need only specify them when setting up a task; for exam
 ```
 
 ## Making a surface plot
-*CppTransport* includes a built-in visualization suite, but this produces only two-dimensional plots. For three-dimensional plots you must export the data and produce the plot yourself. This can be done using an SQL query, but there is a further complication because the database will only contain values for (alpha, beta) combinations that yield physical triangles. 3D plotting libraries or applications often require a genuinely rectangular grid from which unwanted entries can be masked off.
+**CppTransport** includes a built-in visualization suite, but this produces only two-dimensional plots. For three-dimensional plots you must export the data and produce the plot yourself. This can be done using an SQL query, but there is a further complication because the database will only contain values for (alpha, beta) combinations that yield physical triangles. 3D plotting libraries or applications often require a genuinely rectangular grid from which unwanted entries can be masked off.
 
 This could be achieved by extracting the physical combinations and using a script to insert them into a rectangular grid. But in fact we can do the whole operation in SQL, first by setting up a table containing all (alpha, beta) combinations as a tensor product of the individual alpha and beta tables, and then by `LEFT JOIN`ing to the value table. We will get null entries for any combinations that are not physical, but the SQL `COALESCE` function can be used to exchange these nulls for a numerical value such as `-99999999` that can easily be masked away.
 
