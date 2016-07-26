@@ -1,7 +1,7 @@
 # Generating a 3D surface plot of the bispectrum shape
 
 ## Producing a rectangular grid
-Sometimes it is desirable to produce plots of the bispectrum shape. In general the bispectrum is a function of the three parameters k_1, k_2, k_3 or k_t, alpha, beta. But if it is nearly scale-invariant then the dependence on k_t drops out, leaving only a dependence on the shape as a function of alpha and beta. (Of course, the same can be done even if the bispectrum is scale-dependent, but then the shape can vary as a function of k_t.)
+Sometimes it is desirable to produce plots of the bispectrum shape. In general the bispectrum is a function of the three parameters k1, k2, k3 or kt, alpha, beta. But if it is nearly scale-invariant then the dependence on k_t drops out, leaving only a dependence on the shape as a function of alpha and beta. (Of course, the same can be done even if the bispectrum is scale-dependent, but then the shape can vary as a function of kt.)
 
 A typical task is to produce such a shape plot. This is easy to do in **CppTransport**, but typically requires an explicit `TrianglePolicy` because the default policy restricts to triangles for which k1 > k2 > k3. This is efficient (any other ordering of the momenta can be obtained just by permutation) but isn't always desirable for plotting because the permutations don't produce a rectangular grid. To handle this it's easiest to specify a policy that allows any ordering of the ks.
 
@@ -51,7 +51,9 @@ To use these policies we need only specify them when setting up a task; for exam
 ```
 
 ## Making a surface plot
-**CppTransport** includes a built-in visualization suite, but this produces only two-dimensional plots. For three-dimensional plots you must export the data and produce the plot yourself. This can be done using an SQL query, but there is a further complication because the database will only contain values for (alpha, beta) combinations that yield physical triangles. 3D plotting libraries or applications often require a genuinely rectangular grid from which unwanted entries can be masked off.
+**CppTransport** includes a built-in visualization suite, but this produces only two-dimensional plots. For three-dimensional plots you must export the data and produce the plot yourself. This is a reflection of the fact that it is much more difficult to automatically produce good-looking three-dimensional plots.
+
+Extracting the required bispectrum values can be done using an SQL query, but there is a further complication because the database will only contain values for (alpha, beta) combinations that yield physical triangles. 3D plotting libraries or applications often require a genuinely rectangular grid from which unwanted entries can be masked off.
 
 This could be achieved by extracting the physical combinations and using a script to insert them into a rectangular grid. But in fact we can do the whole operation in SQL, first by setting up a table containing all (alpha, beta) combinations as a tensor product of the individual alpha and beta tables, and then by `LEFT JOIN`ing to the value table. We will get null entries for any combinations that are not physical, but the SQL `COALESCE` function can be used to exchange these nulls for a numerical value such as `-99999999` that can easily be masked away.
 
@@ -100,6 +102,8 @@ FROM
        AND shape_list.tserial = grid.tserial
 ORDER BY tserial, alpha, beta;
 ```
+Notice that no post processing is required to convert the bispectrum to the shape function (k1 k2 k3)^2 B(k1, k2, k3)--which is what we usually plot--because **CppTransport** stores the shape function in the database. (This is done in order that the stored value is dimensionless, and therefore independent of our conventions for normalizing the scale factor.)
+
 The result can be saved as a CSV file and used as input to any 3D plotting tool, such as [Matplotlib](http://matplotlib.org), [MayaVI](http://mayavi.sourceforge.net) or [VisIt](https://wci.llnl.gov/simulation/computer-codes/visit/).
 
 The plots in Dias et al. (2016) were produced using [DataTank](http://www.visualdatatools.com). This is a commercial macOS-only product, although it is free for PDRAs and students.
