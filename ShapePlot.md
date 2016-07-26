@@ -51,7 +51,11 @@ To use these policies we need only specify them when setting up a task; for exam
 ```
 
 ## Making a surface plot
-*CppTransport* includes a built-in visualization suite, but this produces only two-dimensional plots. For three-dimensional plots you must export the data and produce the plot yourself.
+*CppTransport* includes a built-in visualization suite, but this produces only two-dimensional plots. For three-dimensional plots you must export the data and produce the plot yourself. This can be done using an SQL query, but there is a further complication because the database will only contain values for (alpha, beta) combinations that yield physical triangles. 3D plotting libraries or applications often require a genuinely rectangular grid from which unwanted entries can be masked off.
+
+This could be achieved by extracting the physical combinations and using a script to insert them into a rectangular grid. But in fact we can do the whole operation in SQL, first by setting up a table containing all (alpha, beta) combinations as a tensor product of the individual alpha and beta tables, and then by `LEFT JOIN`ing to the value table. We will get null entries for any combinations that are not physical, but the SQL `COALESCE` function can be used to exchange these nulls for a numerical value such as `-99999999` which can easily be masked off.
+
+A suitable query is
 ```SQL
 SELECT
   grid.alpha_id                          AS alpha_id,
@@ -96,3 +100,4 @@ FROM
        AND shape_list.tserial = grid.tserial
 ORDER BY tserial, alpha, beta;
 ```
+The result can be saved as a CSV file and used as input to any 3D plotting library, such as Matplotlib or Maya.
