@@ -5,7 +5,7 @@ Sometimes it is desirable to produce plots of the bispectrum shape. In general t
 
 A typical task is to produce such a shape plot. This is easy to do in **CppTransport**, but typically requires an explicit `TrianglePolicy` because the default policy restricts to triangles for which k1 > k2 > k3. This is efficient (any other ordering of the momenta can be obtained just by permutation) but isn't always desirable for plotting because the permutations don't produce a rectangular grid. To handle this it's easiest to specify a policy that allows any ordering of the ks.
 
-If we are specifying an explicit `TrianglePolicy` then we also need an explicit `StoragePolicy`, but ordinarily this will not differ from the default one which accepts any physical triangle. A suitable storage policy is therefore
+If we are specifying an explicit `TrianglePolicy` then we also need an explicit `StoragePolicy`, but ordinarily this will not differ from the default one that accepts any physical triangle. A suitable storage policy is therefore
 ```C++
 struct StoragePolicy
   {
