@@ -1,8 +1,8 @@
 # Basic double quadratic example from the [user guide](https://zenodo.org/record/58714)
 
-It is simple to set up a basic model analysis with *CppTransport*. Once the platform has been installed, we need only set up a model description file and produce a small C++ program to use it. All of these details are explained in detail in the user guide. Here we briefly show the C++ skeleton as an example of basic usage.
+It is simple to set up a basic model analysis with **CppTransport**. Once the platform has been installed, we need only set up a model description file and produce a small C++ program to use it. All of these details are explained in detail in the user guide. Here we briefly show the C++ skeleton as an example of basic usage.
 
-The `main()` function is very short. It needs pass control to the *CppTransport* platform, and register any functions that are used to create tasks. For the example of double-quadratic inflation we need:
+The `main()` function is very short. It needs pass control to the **CppTransport** platform, and register any functions that are used to create tasks. For the example of double-quadratic inflation we need:
 ```C++
 int main(int argc, char* argv[])
   {
@@ -21,7 +21,7 @@ int main(int argc, char* argv[])
     return(EXIT_SUCCESS);
   }
 ```
-The class `transport::dquad_mpi<>` is created automatically by the *CppTransport* translator from the model description file. After creating the `transport::task_manager<>` and model instances, this function simply calls `mgr.add_generator()` to register a function that creates a task, and then passes control to *CppTransport* by calling `mgr.process()`.
+The class `transport::dquad_mpi<>` is created automatically by the **CppTransport** translator from the model description file. After creating the `transport::task_manager<>` and model instances, this function simply calls `mgr.add_generator()` to register a function that creates a task, and then passes control to **CppTransport** by calling `mgr.process()`.
 
 All details of the task to be computed appear in `write_tasks()`. At a minimum this should specify appropriate initial conditions, and set up a grid of wavenumber configurations and times at which to sample the correlation functions. The user guide example is
 ```C++
