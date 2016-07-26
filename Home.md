@@ -1,4 +1,4 @@
 # CppTransport cookbook
 
-* Basic double-quadratic example (from user guide)
+* [[Basic double-quadratic example|DoubleQuadratic]] (from user guide)
 * Producing surface plots of the bispectrum shape
