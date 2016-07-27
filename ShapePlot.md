@@ -106,4 +106,4 @@ Notice that no post processing is required to convert the bispectrum to the shap
 
 The result can be saved as a CSV file and used as input to any 3D plotting tool, such as [Matplotlib](http://matplotlib.org), [MayaVI](http://mayavi.sourceforge.net) or [VisIt](https://wci.llnl.gov/simulation/computer-codes/visit/).
 
-The plots in Dias et al. (2016) were produced using [DataTank](http://www.visualdatatools.com). This is a commercial macOS-only product, although it is free for PDRAs and students.
+The surface and contour plots in Dias et al. (2016) were produced using [DataTank](http://www.visualdatatools.com). This is a commercial macOS-only product, although it is free for PDRAs and students.
