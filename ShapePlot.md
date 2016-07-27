@@ -13,7 +13,7 @@ struct StoragePolicy
     transport::storage_outcome operator()(const transport::threepf_kconfig& data)
       {
         return transport::storage_outcome::accept;
-      };
+      }
   };
 ```
 The `TrianglePolicy` should check that the combination of alpha and beta forms a physical triangle, but nothing else. This means that 0 < beta < 1 and 1-beta < alpha < beta-1. To avoid infinitely squeezed triangles we can impose a cutoff on the squeezing.
