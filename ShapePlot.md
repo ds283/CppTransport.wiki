@@ -12,7 +12,7 @@ struct StoragePolicy
   public:
     transport::storage_outcome operator()(const transport::threepf_kconfig& data)
       {
-        return transport::storage_outcome::accept; }
+        return transport::storage_outcome::accept;
       };
   };
 ```
