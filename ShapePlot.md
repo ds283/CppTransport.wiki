@@ -45,9 +45,9 @@ struct TrianglePolicy
 
 To use these policies we need only specify them when setting up a task; for example:
 ```C++
-    transport::threepf_alphabeta_task<> tk3("axion_shape.threepf", ics, times,
-                                            ks, alphas, betas, false,
-                                            StoragePolicy(), TrianglePolicy());
+transport::threepf_alphabeta_task<> tk3("axion_shape.threepf", ics, times,
+                                        ks, alphas, betas, false,
+                                        StoragePolicy(), TrianglePolicy());
 ```
 
 ## Making a surface plot
