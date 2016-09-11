@@ -1,7 +1,7 @@
 # Generating a 3D surface plot of the bispectrum shape
 
 ## Producing a rectangular grid
-Sometimes it is desirable to produce plots of the bispectrum shape. In general the bispectrum is a function of the three parameters k1, k2, k3 or kt, alpha, beta. But if it is nearly scale-invariant then the dependence on k_t drops out, leaving only a dependence on the shape as a function of alpha and beta. (Of course, the same can be done even if the bispectrum is scale-dependent, but then the shape can vary as a function of kt.)
+Sometimes it is desirable to produce plots of the bispectrum shape S = (k1 k2 k3)^2 B(k1, k2, k3). In general the shape is a function of the three parameters k1, k2, k3 or kt, alpha, beta. But if it is nearly scale-invariant then the dependence on k_t drops out, leaving only a dependence on the shape of the momentum-configuration triangle as a function of alpha and beta. (Of course, the same can be done even if the bispectrum is scale-dependent, but then S can vary as a function of kt.)
 
 A typical task is to produce such a shape plot. This is easy to do in **CppTransport**, but often requires an explicit `TrianglePolicy` because the default policy restricts to triangles for which k1 > k2 > k3. This is efficient (any other ordering of the momenta can be obtained just by permutation) but isn't always desirable for plotting because the permutations don't produce a rectangular grid. To handle this it's easiest to specify a policy that allows any ordering of the ks. However, it's worth being aware that this strategy will make **CppTransport** perform 6 times as much work. For very complex models it may be more efficient to sample the region k1 > k2 > k3 and interpolate to fill in the other regions.
 
