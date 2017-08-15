@@ -45,7 +45,7 @@ namespace transport
     
   }
 ```
-Notice that we should populated `std::` with symbols _before_ `#include`ing the **CppTransport** implementation file, but provide the `transport::data_type_name<>()` specialization _afterwards_. This is so that the generic template declaration for `data_type_name<>()` is seen before we attempt to specialize it.
+Notice that we should populate `std::` with symbols _before_ `#include`ing the **CppTransport** implementation file, but provide the `transport::data_type_name<>()` specialization _afterwards_. This is so that the generic template declaration for `data_type_name<>()` is seen before we attempt to specialize it.
 
 It is now possible to proceed as usual, with `mpfr50` as the name of the floating point type used in the integrator. For example,
 ```C++
