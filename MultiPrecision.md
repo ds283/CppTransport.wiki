@@ -33,7 +33,7 @@ namespace std
 
   }
 ```
-Finally, we need to provide on overload for `transport::data_type_name<>()`, which should return the name of the type to be embedded in reports:
+Finally, we need to provide a specialization for `transport::data_type_name<>()`, which should return the name of the type to be embedded in reports:
 ```C++
 #include <CppTransport implementation file>
 
